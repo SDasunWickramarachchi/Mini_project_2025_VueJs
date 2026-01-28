@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Now</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      color: #2c3e50;
+    }
+    header {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background-color: #34495e;
+      padding: 0.5rem;
+    }
+    nav a {
+      margin: 0.5rem 1rem;
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    nav a.active, nav a:hover {
+      background-color: #1abc9c;
+    }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    input[type="text"] {
+      padding: 0.5rem;
+      width: 100%;
+      margin: 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #2980b9;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3498db;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #ecf0f1;
+      margin: 0.5rem 0;
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(to right, #005c99, #66a1c9);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Smart City Now</h1>
+      <p>Transforming cities through innovation</p>
+    </header>
+    <nav>
+      <a href="#" @click="page = 'home'" :class="{ active: page === 'home' }">Home</a>
+      <a href="#" @click="page = 'issues'" :class="{ active: page === 'issues' }">Local Issues</a>
+      <a href="#" @click="page = 'solutions'" :class="{ active: page === 'solutions' }">Solutions</a>
+      <a href="#" @click="page = 'events'" :class="{ active: page === 'events' }">Events</a>
+      <a href="#" @click="page = 'feedback'" :class="{ active: page === 'feedback' }">Feedback</a>
+    </nav>
+    <main>
+      <section v-if="page === 'home'">
+        <h2>Welcome</h2>
+        <p>Discover how smart technology transforms our cities.</p>
+      </section>
+      <section v-if="page === 'issues'">
+        <h2>Urban Challenges</h2>
+        <p>Traffic congestion, waste disposal, water shortages, etc.</p>
+      </section>
+      <section v-if="page === 'solutions'">
+        <h2>Innovative Solutions</h2>
+        <p>Smart traffic lights, renewable energy, smart bins...</p>
+      </section>
+      <section v-if="page === 'events'">
+        <h2>Community Events</h2>
+        <p>Local clean-up drives, tech fairs, and workshops.</p>
+      </section>
+      <section v-if="page === 'feedback'">
+        <h2>Feedback Forum</h2>
+        <form @submit.prevent="postComment">
+          <input v-model="newComment" type="text" placeholder="Share your thoughts..." />
+          <button>Post</button>
+        </form>
+        <ul>
+          <li v-for="(comment, index) in comments" :key="index">{{ comment }}</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      &copy; 2025 Smart City Now — Innovate. Improve. Inspire.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    createApp({
+      data() {
+        return {
+          page: 'home',
+          newComment: '',
+          comments: JSON.parse(localStorage.getItem('comments') || '[]'),
+        };
+      },
+      methods: {
+        postComment() {
+          if (this.newComment.trim()) {
+            this.comments.push(this.newComment);
+            localStorage.setItem('comments', JSON.stringify(this.comments));
+            this.newComment = '';
+          }
+        },
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta and responsive tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Now</title>
+
+  <!-- Importing Vue 3 -->
+  <script src="https://unpkg.com/vue@3"></script>
+
+  <!-- Embedded styles -->
+  <style>
+    * {
+      box-sizing: border-box; /* Ensures padding/margin don’t affect width/height */
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      color: #2c3e50;
+    }
+    header {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background-color: #34495e;
+      padding: 0.5rem;
+    }
+    nav a {
+      margin: 0.5rem 1rem;
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: background 0.3s; /* Smooth hover effect */
+    }
+    nav a.active, nav a:hover {
+      background-color: #1abc9c; /* Active and hover color */
+    }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    input[type="text"] {
+      padding: 0.5rem;
+      width: 100%;
+      margin: 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #2980b9;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3498db;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #ecf0f1;
+      margin: 0.5rem 0;
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+    footer {
+      position: fixed; /* Keeps footer visible at bottom */
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(to right, #005c99, #66a1c9);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Header Section -->
+    <header>
+      <h1>Smart City Now</h1>
+      <p>Transforming cities through innovation</p>
+    </header>
+
+    <!-- Navigation bar with Vue click bindings and dynamic class -->
+    <nav>
+      <a href="#" @click="page = 'home'" :class="{ active: page === 'home' }">Home</a>
+      <a href="#" @click="page = 'issues'" :class="{ active: page === 'issues' }">Local Issues</a>
+      <a href="#" @click="page = 'solutions'" :class="{ active: page === 'solutions' }">Solutions</a>
+      <a href="#" @click="page = 'events'" :class="{ active: page === 'events' }">Events</a>
+      <a href="#" @click="page = 'feedback'" :class="{ active: page === 'feedback' }">Feedback</a>
+    </nav>
+
+    <!-- Main Content Area: Conditional sections based on page -->
+    <main>
+      <section v-if="page === 'home'">
+        <h2>Welcome</h2>
+        <p>Discover how smart technology transforms our cities.</p>
+      </section>
+      <section v-if="page === 'issues'">
+        <h2>Urban Challenges</h2>
+        <p>Traffic congestion, waste disposal, water shortages, etc.</p>
+      </section>
+      <section v-if="page === 'solutions'">
+        <h2>Innovative Solutions</h2>
+        <p>Smart traffic lights, renewable energy, smart bins...</p>
+      </section>
+      <section v-if="page === 'events'">
+        <h2>Community Events</h2>
+        <p>Local clean-up drives, tech fairs, and workshops.</p>
+      </section>
+
+      <!-- Feedback Section with form and comment list -->
+      <section v-if="page === 'feedback'">
+        <h2>Feedback Forum</h2>
+        <form @submit.prevent="postComment"> <!-- Prevent page reload -->
+          <input v-model="newComment" type="text" placeholder="Share your thoughts..." />
+          <button>Post</button>
+        </form>
+        <ul>
+          <!-- Looping through comments -->
+          <li v-for="(comment, index) in comments" :key="index">{{ comment }}</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Fixed Footer -->
+    <footer>
+      &copy; 2025 Smart City Now — Innovate. Improve. Inspire.
+    </footer>
+  </div>
+
+  <!-- Vue App Script using ES Module -->
+  <script type="module">
+    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    createApp({
+      data() {
+        return {
+          page: 'home', // Tracks the active page
+          newComment: '', // Holds input field value
+          comments: JSON.parse(localStorage.getItem('comments') || '[]'), // Load from localStorage
+        };
+      },
+      methods: {
+        postComment() {
+          if (this.newComment.trim()) {
+            this.comments.push(this.newComment); // Add comment to array
+            localStorage.setItem('comments', JSON.stringify(this.comments)); // Save to localStorage
+            this.newComment = ''; // Clear input
+          }
+        },
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>
